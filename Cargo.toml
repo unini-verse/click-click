@@ -1,0 +1,33 @@
+[package]
+name = "click-click"
+version = "0.1.0"
+edition = "2021"
+description = "A simple but advanced, lightweight, efficient and elegant code editor built with Rust and Iced"
+authors = ["Click-Click Developer"]
+
+[dependencies]
+iced = { version = "0.13", features = ["tokio"] }
+iced_aw = "0.13"
+tokio = { version = "1", features = ["fs", "rt-multi-thread", "macros"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+syntect = { version = "5.2", default-features = false, features = ["default-fancy"] }
+notify = "7.0"
+tree-sitter = "0.23"
+tree-sitter-rust = "0.23"
+tree-sitter-python = "0.23"
+tree-sitter-typescript = "0.23"
+tree-sitter-javascript = "0.23"
+tree-sitter-json = "0.23"
+tree-sitter-bash = "0.23"
+tree-sitter-cpp = "0.23"
+tree-sitter-css = "0.23"
+tree-sitter-html = "0.23"
+tree-sitter-markdown = "0.23"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
